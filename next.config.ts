@@ -8,6 +8,17 @@ const nextConfig: NextConfig = {
     '/admin': ['./certs/postgres-root-ca.crt'],
     '/admin/**': ['./certs/postgres-root-ca.crt'],
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+    ]
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 365,

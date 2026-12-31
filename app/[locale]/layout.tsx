@@ -12,7 +12,8 @@ import { GoogleAnalytics } from '@/components/layout/GoogleAnalytics'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
 
-const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION
+// Search Console entrega el valor TXT con prefijo; la metaetiqueta solo admite el token.
+const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.replace(/^google-site-verification=/, '')
 const GOOGLE_ANALYTICS_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 const manrope = Manrope({
